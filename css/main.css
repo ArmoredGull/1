@@ -1,0 +1,807 @@
+/* === Сброс стилей и общие настройки === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    min-width: 1400px;
+    overflow-x: hidden; /* Запрет горизонтальной прокрутки */
+    background-color: #fff;
+    color: #333;
+}
+
+/* === ШАПКА САЙТА === */
+header {
+    /* top-bar */
+    background-color: #1a1a1a;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.top-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.contact-info {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+}
+
+.phone {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.phone a {
+    color: white;
+    text-decoration: none;
+}
+
+.phone .callback {
+    color: #4CAF50;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.logo img {
+    height: 60px;
+}
+
+.search-login {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-login input {
+    padding: 5px;
+    width: 200px;
+    border-radius: 4px;
+    border: none;
+}
+
+.search-login button {
+    padding: 5px 10px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* main-menu */
+nav {
+    width: 100%;
+    background-color: #222;
+    padding: 10px 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 5px 10px;
+    display: block;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #4CAF50;
+}
+
+/* === ХЛЕБНЫЕ КРОШКИ === */
+.breadcrumbs {
+    padding: 20px 0;
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+}
+
+.breadcrumbs a {
+    color: #333;
+    text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumbs span {
+    margin: 0 5px;
+    color: #999;
+}
+
+/* === ЗАГОЛОВКИ СТРАНИЦ === */
+.catalog-header, .hero {
+    text-align: center;
+    padding: 40px 200px;
+}
+
+.catalog-header h1 {
+    font-size: 36px;
+    font-weight: bold;
+    color: #222;
+}
+
+/* === ГЕРО-БАННЕР (Главная) === */
+.hero {
+    position: relative;
+    height: 500px;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+}
+
+.hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    background-color: rgba(0,0,0,0.5);
+    padding: 20px;
+    max-width: 80%;
+}
+
+.hero-content p {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.hero-content h1 {
+    font-size: 36px;
+    margin: 0;
+}
+
+/* === ТРОЙНОЙ БЛОК (Главная) === */
+.triple-block {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px 200px;
+    background-color: #f5f5f5;
+}
+
+.block {
+    width: 30%;
+    padding: 20px;
+    background-color: #fff;
+    text-align: center;
+    border: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.block img {
+    width: 50px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.block h3 {
+    margin: 10px 0;
+    font-size: 18px;
+    color: #222;
+}
+
+.block p {
+    font-size: 16px;
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+/* === БЛОК О КОМПАНИИ (Главная) === */
+.company {
+    display: flex;
+    padding: 40px 200px;
+    background-color: #f9f9f9;
+    gap: 20px;
+}
+
+.company .left {
+    width: 40%;
+    padding-right: 20px;
+}
+
+.company .left h2 {
+    font-size: 36px;
+    color: #4CAF50;
+    margin-bottom: 10px;
+}
+
+.company .left h3 {
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1.4;
+    color: #222;
+}
+
+.company .right {
+    width: 60%;
+    padding-left: 20px;
+}
+
+.company .right p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* === БЛОКИ УСЛУГ (Главная) === */
+.services {
+    padding: 40px 200px;
+    background-color: #fff;
+}
+
+.service {
+    display: flex;
+    margin-bottom: 40px;
+    gap: 20px;
+    align-items: center;
+}
+
+.service .image {
+    width: 40%;
+}
+
+.service .image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.service .content {
+    width: 60%;
+}
+
+.service .content h3 {
+    font-size: 24px;
+    color: #4CAF50;
+    margin-bottom: 10px;
+}
+
+.service .content p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.service .content ul {
+    list-style: disc;
+    padding-left: 20px;
+    margin-bottom: 10px;
+}
+
+.service .content li {
+    margin-bottom: 5px;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* === СЕКЦИИ ПАРТНЕРОВ И НОВОСТЕЙ (Главная) === */
+.partners, .news {
+    padding: 40px 200px;
+    text-align: center;
+    background-color: #f5f5f5;
+}
+
+.partners h2, .news h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.view-all {
+    color: #4CAF50;
+    text-decoration: underline;
+    font-size: 14px;
+    margin-bottom: 20px;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.view-all:hover {
+    text-decoration: none;
+}
+
+/* === СТИЛИ ДЛЯ СЛАЙДЕРОВ (через Swiper) === */
+.swiper {
+    width: 100%;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+}
+
+.swiper-slide {
+    text-align: center;
+    font-size: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    padding: 20px;
+}
+
+.swiper-slide img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+/* --- Слайдер партнеров --- */
+.partners-slider .swiper-slide p {
+    font-size: 12px;
+    color: #666;
+    margin: 0;
+}
+
+/* --- Слайдер новостей --- */
+.news-slider .swiper-slide .date {
+    background-color: #4CAF50;
+    color: white;
+    padding: 5px;
+    font-size: 12px;
+    margin-bottom: 10px;
+    align-self: flex-start;
+}
+
+.news-slider .swiper-slide h3 {
+    font-size: 18px;
+    margin: 10px 0;
+    color: #222;
+}
+
+.news-slider .swiper-slide p {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+}
+
+/* === СТИЛИ КАТАЛОГА === */
+.catalog-container {
+    display: flex;
+    padding: 20px 200px;
+    gap: 30px;
+    background-color: #f5f5f5;
+}
+
+/* --- Фильтры --- */
+.filters {
+    width: 25%;
+    background-color: #fff;
+    padding: 20px;
+    border: 1px solid #ddd;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+.filter-group {
+    margin-bottom: 20px;
+}
+
+.filter-group h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #222;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+.price-range {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.price-range input {
+    padding: 5px;
+    width: 80px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.filter-group label {
+    display: block;
+    margin: 5px 0;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.filter-group input[type="checkbox"] {
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.apply-btn {
+    padding: 8px 15px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    flex-grow: 1;
+}
+
+.reset-btn {
+    padding: 8px 15px;
+    background-color: #ccc;
+    color: #333;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    width: 30px;
+    text-align: center;
+}
+
+/* --- Основной контент каталога --- */
+.products-main {
+    width: 75%;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+}
+
+.sort, .show {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sort span, .show span {
+    font-size: 14px;
+}
+
+.sort select, .show select {
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* --- Сетка товаров --- */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.product-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hit-label {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 2px 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.product-info {
+    padding: 15px;
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-info h3 {
+    font-size: 14px;
+    margin: 10px 0;
+    line-height: 1.2;
+    color: #222;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-info .price {
+    color: #4CAF50;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* --- Пагинация --- */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+}
+
+.pagination a {
+    padding: 8px 12px;
+    text-decoration: none;
+    border: 1px solid #ddd;
+    color: #333;
+    transition: background-color 0.3s;
+    font-size: 14px;
+}
+
+.pagination a:hover:not(.active) {
+    background-color: #eee;
+}
+
+.pagination a.active {
+    background-color: #4CAF50;
+    color: white;
+}
+
+/* === ОСОБЕННОСТИ T-ОБРАЗНОЙ ОБСАДЫ (Главная & Каталог) === */
+.t-shape-info {
+    padding: 40px 200px;
+    background-color: #fff;
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.t-shape-info .content {
+    width: 60%;
+}
+
+.t-shape-info .content h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.t-shape-info .content p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.t-shape-info .images {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.t-shape-info .images img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+}
+
+/* === МОДАЛЬНОЕ ОКНО === */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    width: 400px;
+    max-width: 90%;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #333;
+}
+
+.close:hover {
+    color: #4CAF50;
+}
+
+.modal-content h3 {
+    margin-bottom: 20px;
+    text-align: center;
+    color: #222;
+}
+
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-content input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.modal-content button {
+    padding: 10px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.modal-content button:hover {
+    background-color: #45a049;
+}
+
+/* === ПОДВАЛ === */
+footer {
+    margin-top: 40px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #222;
+    color: white;
+}
+
+.footer-top .logo img {
+    height: 50px;
+}
+
+.footer-top nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.footer-top nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer-top nav a:hover {
+    text-decoration: underline;
+}
+
+.footer-top .contact p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.footer-top .social {
+    display: flex;
+    gap: 10px;
+}
+
+.footer-top .social a img {
+    width: 30px;
+    height: 30px;
+    margin: 0 5px;
+    filter: invert(1); /* Сделать иконки белыми */
+}
+
+.footer-top .social a img:hover {
+    opacity: 0.8;
+}
+
+.footer-bottom {
+    background-color: #1a1a1a;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+}
+
+/* === Swiper кнопки (стрелки) === */
+.swiper-button-next,
+.swiper-button-prev {
+    color: #4CAF50;
+    font-size: 24px;
+    background-color: rgba(255,255,255,0.8);
+    padding: 10px;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.swiper-button-next {
+    right: 10px;
+}
+
+.swiper-button-prev {
+    left: 10px;
+}
+
+/* === Скрытие горизонтальной прокрутки для слайдеров === */
+.swiper-wrapper {
+    overflow: visible; /* Позволяет элементам выходить за границы при <1920px */
+}

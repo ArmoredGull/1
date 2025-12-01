@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЕВРО ОБСАДА - Комплексное остекление деревянных домов</title>
+    <style>
+        /* --- Сброс и основные настройки --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-width: 1400px;
+            overflow-x: hidden;
+            background-color: #fff;
+            color: #000;
+        }
+
+        /* --- Шапка --- */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #000;
+            color: #fff;
+            font-size: 12px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .phone {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .phone a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .phone .callback {
+            color: #4CAF50;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logo img {
+            height: 60px;
+        }
+
+        .search-login {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-login input {
+            padding: 5px;
+            width: 200px;
+            border-radius: 4px;
+            border: none;
+            background-color: #333;
+            color: #fff;
+        }
+
+        .search-login button {
+            padding: 5px 10px;
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        nav {
+            background-color: #1a1a1a;
+            padding: 10px 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+            display: block;
+        }
+
+        nav a:hover {
+            color: #4CAF50;
+        }
+
+        /* --- Геро-баннер --- */
+        .hero {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjUwMCIgdmlld0JveD0iMCAwIDEwMDAgNTAwIj4KICA8cmVjdCB3aWR0aD0iMTAwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9IiM5OTkiLz4KPC9zdmc+');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+            background-color: rgba(0,0,0,0.5);
+            padding: 20px;
+            max-width: 80%;
+        }
+
+        .hero-content p {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .hero-content h1 {
+            font-size: 36px;
+            margin: 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px 20px;
+            background-color: #f5f5f5;
+        }
+
+        .hero-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 30%;
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            transition: box-shadow 0.3s;
+        }
+
+        .hero-button:hover {
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .hero-button img {
+            width: 50px;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        .hero-button h3 {
+            margin: 10px 0;
+            font-size: 18px;
+            color: #000;
+        }
+
+        .hero-button p {
+            font-size: 16px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        /* --- Блок о компании --- */
+        .company {
+            display: flex;
+            padding: 40px 200px;
+            background-color: #f9f9f9;
+            gap: 30px;
+        }
+
+        .company .left {
+            width: 40%;
+            padding-right: 20px;
+        }
+
+        .company .left h2 {
+            font-size: 36px;
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        .company .left h3 {
+            font-size: 24px;
+            font-weight: bold;
+            line-height: 1.4;
+            color: #000;
+        }
+
+        .company .right {
+            width: 60%;
+            padding-left: 20px;
+        }
+
+        .company .right p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+            color: #000;
+        }
+
+        /* --- Блоки услуг --- */
+        .services {
+            padding: 40px 200px;
+            background-color: #fff;
+        }
+
+        .service {
+            display: flex;
+            margin-bottom: 40px;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .service .image {
+            width: 40%;
+        }
+
+        .service .image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .service .content {
+            width: 60%;
+        }
+
+        .service .content h3 {
+            font-size: 24px;
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        .service .content p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+            color: #000;
+        }
+
+        .service .content ul {
+            list-style: disc;
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        .service .content li {
+            margin-bottom: 5px;
+            line-height: 1.6;
+            color: #000;
+        }
+
+        /* --- Блок партнеров --- */
+        .partners {
+            padding: 40px 200px;
+            text-align: center;
+            background-color: #f5f5f5;
+        }
+
+        .partners h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #000;
+        }
+
+        .view-all {
+            color: #4CAF50;
+            text-decoration: underline;
+            font-size: 14px;
+            margin-bottom: 20px;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .partner-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 20px;
+            text-align: center;
+            transition: box-shadow 0.3s;
+        }
+
+        .partner-card:hover {
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .partner-card img {
+            max-width: 150px;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        .partner-card p {
+            font-size: 12px;
+            color: #666;
+            margin: 0;
+        }
+
+        /* --- Блок новостей --- */
+        .news {
+            padding: 40px 200px;
+            text-align: center;
+            background-color: #fff;
+        }
+
+        .news h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #000;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .news-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 20px;
+            text-align: center;
+            transition: box-shadow 0.3s;
+        }
+
+        .news-card:hover {
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .news-card .date {
+            background-color: #4CAF50;
+            color: white;
+            padding: 5px;
+            font-size: 12px;
+            margin-bottom: 10px;
+            align-self: flex-start;
+        }
+
+        .news-card h3 {
+            font-size: 18px;
+            margin: 10px 0;
+            color: #000;
+        }
+
+        .news-card p {
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+        }
+
+        /* --- Модальное окно --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            width: 400px;
+            max-width: 90%;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #000;
+        }
+
+        .close:hover {
+            color: #4CAF50;
+        }
+
+        .modal-content h3 {
+            margin-bottom: 20px;
+            text-align: center;
+            color: #000;
+        }
+
+        .modal-content form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .modal-content input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .modal-content button {
+            padding: 10px;
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .modal-content button:hover {
+            background-color: #45a049;
+        }
+
+        /* --- Подвал --- */
+        footer {
+            margin-top: 40px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: #000;
+            color: #fff;
+        }
+
+        .footer-top .logo img {
+            height: 50px;
+        }
+
+        .footer-top nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-top nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-top .contact p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .footer-top .social {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-top .social a img {
+            width: 30px;
+            height: 30px;
+            margin: 0 5px;
+            filter: invert(1);
+        }
+
+        .footer-bottom {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Шапка -->
+<header>
+    <div class="top-bar">
+        <div class="contact-info">
+            <p>Пн-Пт: с 10:00 до 18:00</p>
+            <p>Сб-Вс: Дежурный режим</p>
+        </div>
+        <div class="phone">
+            <a href="tel:84956402486">8 (495) 640-24-86</a>
+            <a href="#" class="callback">Обратный звонок</a>
+        </div>
+        <div class="logo">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj4KICA8cmVjdCB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIGZpbGw9IiMwMDAiLz4KICA8dGV4dCB4PSIxMCIgeT0iMzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgZmlsbD0id2hpdGUiPlFVRUQgT0JTVkFEQTwvdGV4dD4KPC9zdmc+" alt="ЕВРО ОБСАДА">
+        </div>
+        <div class="search-login">
+            <input type="text" placeholder="Поиск...">
+            <button>Вход</button>
+        </div>
+    </div>
+    <nav>
+        <ul class="main-menu">
+            <li><a href="#">О КОМПАНИИ</a></li>
+            <li><a href="#">ПРОДУКЦИЯ</a></li>
+            <li><a href="#">СОТРУДНИЧЕСТВО</a></li>
+            <li><a href="#">УСЛУГИ</a></li>
+            <li><a href="#">НАШИ РАБОТЫ</a></li>
+            <li><a href="#">ПРОИЗВОДСТВО</a></li>
+            <li><a href="#">ОБСАДА</a></li>
+            <li><a href="#">КОНТАКТЫ</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- Геро-баннер -->
+<section class="hero">
+    <div class="hero-content">
+        <p>ОБСАДА, ОКНА, ДВЕРИ, НАЛИЧНИКИ</p>
+        <h1>КОМПЛЕКСНОЕ ОСТЕКЛЕНИЕ<br>ДЕРЕВЯННЫХ ДОМОВ</h1>
+    </div>
+</section>
+
+<!-- Блоки "Рассчитать обсаду" -->
+<div class="hero-buttons">
+    <div class="hero-button">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8cmVjdCB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIGZpbGw9IiMwMDAiLz4KICA8dGV4dCB4PSIxMCIgeT0iMzAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0id2hpdGUiPlFVRUQgT0JTVkFEQTwvdGV4dD4KPC9zdmc+" alt="Рассчитать обсаду">
+        <h3>РАССЧИТАТЬ ОБСАДУ</h3>
+        <p>ОТ РАЗМЕРА ОКОН</p>
+    </div>
+    <div class="hero-button">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8cmVjdCB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIGZpbGw9IiMwMDAiLz4KICA8dGV4dCB4PSIxMCIgeT0iMzAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0id2hpdGUiPlFVRUQgT0JTVkFEQTwvdGV4dD4KPC9zdmc+" alt="Рассчитать обсаду">
+        <h3>РАССЧИТАТЬ ОБСАДУ</h3>
+        <p>ОТ РАЗМЕРА ПРОЕМОВ</p>
+    </div>
+    <div class="hero-button">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8cmVjdCB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIGZpbGw9IiMwMDAiLz4KICA8dGV4dCB4PSIxMCIgeT0iMzAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0id2hpdGUiPlFVRUQgT0JTVkFEQTwvdGV4dD4KPC9zdmc+" alt="Рассчитать обсаду">
+        <h3>РАССЧИТАТЬ ОБСАДУ</h3>
+        <p>ПО ТОЧНЫМ РАЗМЕРАМ</p>
+    </div>
+</div>
+
+<!-- Блок о компании -->
+<section class="company">
+    <div class="left">
+        <h2>ООО ЕВРООБСАДА</h2>
+        <h3>БЕЗГРАНИЧНАЯ СТРАСТЬ<br>К СОВЕРШЕНСТВУ<br>И БЕЗУПРЕЧНОЕ КАЧЕСТВО РАБОТ!</h3>
+    </div>
+    <div class="right">
+        <p>ООО «ЕВРООБСАДА» с 2011 года занимается производством и установкой обсады любой сложности, окон и дверей; изготовлением, покраской наличников и окосачки в заводских условиях, доставкой и монтажом (демонтажом) готовых изделий.</p>
+        <p>Наша компания изготавливает только высококачественную продукцию, соблюдая все строительные нормы и проходит контроль качества на каждой стадии производства. Многолетний опыт позволяет нам быть уверенными в безупречном качестве нашей продукции.</p>
+    </div>
+</section>
+
+<!-- Блоки услуг -->
+<section class="services">
+    <div class="service">
+        <div class="image">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjUwIDIwMCI+CiAgPHJlY3Qgd2lkdGg9IjI1MCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiM5OTkiLz4KICA8dGV4dCB4PSIxMCIgeT0iMTAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IndoaXRlIj5PbmthPC90ZXh0Pgo8L3N2Zz4=" alt="Обсада">
+        </div>
+        <div class="content">
+            <h3>ОБСАДА</h3>
+            <p>Обсада — это коробчатая конструкция, которая устанавливается в местах примыкания оконных и дверных блоков к деревянным стенам. Простая и надежная конструкция окосачки (обсады) обеспечивает:</p>
+            <ul>
+                <li>дополнительную устойчивость стенам из оцилиндрованных бревен или бруса в области прорезанных проемов</li>
+                <li>уменьшение нагрузки на оконную раму (дверной короб), что может привести к прогибу и разрушению оконного или дверного блока</li>
+                <li>предотвращение перекоса наружных стен, образования в них щелей и зазоров</li>
+            </ul>
+        </div>
+    </div>
+    <div class="service">
+        <div class="image">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjUwIDIwMCI+CiAgPHJlY3Qgd2lkdGg9IjI1MCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiM5OTkiLz4KICA8dGV4dCB4PSIxMCIgeT0iMTAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IndoaXRlIj5Pa25hPC90ZXh0Pgo8L3N2Zz4=" alt="Окна">
+        </div>
+        <div class="content">
+            <h3>ОКНА</h3>
+            <p>Применение инноваций в обработке древесины и использование технологии клееного бруса позволили создавать деревянные евроокна, которые по эксплуатационным характеристикам не уступают, а во многих случаях превосходят аналоги из металлопластика. Поэтому владельцы жилых и коммерческих помещений все чаще возвращаются к идее установки деревянных окон со стеклопакетами, отдавая предпочтение экологичным и долговечным натуральным материалам.</p>
+        </div>
+    </div>
+    <div class="service">
+        <div class="image">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjUwIDIwMCI+CiAgPHJlY3Qgd2lkdGg9IjI1MCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiM5OTkiLz4KICA8dGV4dCB4PSIxMCIgeT0iMTAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IndoaXRlIj5Qb2tyYXNrYTwvdGV4dD4KPC9zdmc+" alt="Покраска">
+        </div>
+        <div class="content">
+            <h3>ПОКРАСКА</h3>
+            <p>Покраска деталей обсады производится нами в производственных условиях, выполняется нашими специалистами, знающими толк в обращении с материалом, структурой дерева и лакокрасочными материалами.</p>
+            <p>Прежде чем красить обсаду, мы производим шлифовку лицевой поверхности, после грунтует детали обсады, производим промежуточную шлифовку для устранения поднятого ворса, после чего производим промежуточный и финишный слой окрашивания. Окрашивается обсада в 2-3 слоя в зависимости от выбранного цвета и лакокрасочного материала.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Блок партнеров -->
+<section class="partners">
+    <h2>НАШИ ПАРТНЕРЫ</h2>
+    <a href="#" class="view-all">СМОТРЕТЬ ВСЕ</a>
+    <div class="partners-grid">
+        <div class="partner-card">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjUwIDIwMCI+CiAgPHJlY3Qgd2lkdGg9IjI1MCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiM5OTkiLz4KICA8dGV4dCB4PSIxMCIgeT0iMTAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IndoaXRlIj5JbGxicnVjazwvdGV4dD4KPC9zdmc+" alt="Illbruck">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor</p>
+        </div>
+        <div class="partner-card">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjUwIDIwMCI+CiAgPHJlY3Qgd2lkdGg9IjI1MCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiM5OTkiLz4KICA8dGV4dCB4PSIxMCIgeT0iMTAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IndoaXRlIj5WRUs8L3RleHQ+Cjwvc3ZnPg==" alt="VEKA">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor</p>
+        </div>
+        <div class="partner-card">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjUwIDIwMCI+CiAgPHJlY3Qgd2lkdGg9IjI1MCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiM5OTkiLz4KICA8dGV4dCB4PSIxMCIgeT0iMTAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IndoaXRlIj5SRUhBVTwvdGV4dD4KPC9zdmc+" alt="REHAU">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor</p>
+        </div>
+        <div class="partner-card">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjUwIDIwMCI+CiAgPHJlY3Qgd2lkdGg9IjI1MCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiM5OTkiLz4KICA8dGV4dCB4PSIxMCIgeT0iMTAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IndoaXRlIj5yZW1tZXJzPC90ZXh0Pgo8L3N2Zz4=" alt="Remmers">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor</p>
+        </div>
+    </div>
+</section>
+
+<!-- Блок новостей -->
+<section class="news">
+    <h2>НОВОСТИ</h2>
+    <a href="#" class="view-all">СМОТРЕТЬ ВСЕ</a>
+    <div class="news-grid">
+        <div class="news-card">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjUwIDIwMCI+CiAgPHJlY3Qgd2lkdGg9IjI1MCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiM5OTkiLz4KICA8dGV4dCB4PSIxMCIgeT0iMTAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IndoaXRlIj5CcmFzaGlyb3ZhbmllPC90ZXh0Pgo8L3N2Zz4=" alt="Браширование">
+            <div class="date">23 04 2004</div>
+            <h3>БРАШИРОВАНИЕ</h3>
+            <p>Браширование-технологический прием обработки древесины при котором строганную поверхность обрабатывают...</p>
+        </div>
+        <div class="news-card">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjUwIDIwMCI+CiAgPHJlY3Qgd2lkdGg9IjI1MCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiM5OTkiLz4KICA8dGV4dCB4PSIxMCIgeT0iMTAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IndoaXRlIj5Ob3ZheSBva29ubmF5IHNpc3RlbWEgTWVsa2U8L3RleHQ+Cjwvc3ZnPg==" alt="Новая оконная система Melke">
+            <div class="date">12 02 2004</div>
+            <h3>НОВАЯ ОКОННАЯ СИСТЕМА MELKE</h3>
+            <p>Инновационный оконный ПВХ профиль Melke - стандарт высочайшего качества! ... Уплотнение MELKE выполнено из лучшего...</p>
+        </div>
+        <div class="news-card">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjUwIDIwMCI+CiAgPHJlY3Qgd2lkdGg9IjI1MCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiM5OTkiLz4KICA8dGV4dCB4PSIxMCIgeT0iMTAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IndoaXRlIj5Qcm9pemdvZHN0dm8gb2JzYWR5IGl6IHNvc255PC90ZXh0Pgo8L3N2Zz4=" alt="Производство обсады из сосны">
+            <div class="date">12 02 2004</div>
+            <h3>ПРОИЗВОДСТВО ОБСАДЫ ИЗ СОСНЫ</h3>
+            <p>Наша компания наладила производство обсадных коробок из сосны. Они изготовляются из отборной древесины,...</p>
+        </div>
+    </div>
+</section>
+
+<!-- Форма обратной связи (скрытый слой) -->
+<div class="modal-overlay" id="feedback-modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3>Обратный звонок</h3>
+        <form>
+            <input type="text" placeholder="Имя" required>
+            <input type="tel" placeholder="Телефон" required>
+            <button type="submit">Отправить</button>
+        </form>
+    </div>
+</div>
+
+<!-- Подвал -->
+<footer>
+    <div class="footer-top">
+        <div class="logo">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8cmVjdCB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIGZpbGw9IiMwMDAiLz4KICA8dGV4dCB4PSIxMCIgeT0iMzAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0id2hpdGUiPlFVRUQgT0JTVkFEQTwvdGV4dD4KPC9zdmc+" alt="ЕВРО ОБСАДА">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">О КОМПАНИИ</a></li>
+                <li><a href="#">ПРОДУКЦИЯ</a></li>
+                <li><a href="#">НАШИ РАБОТЫ</a></li>
+                <li><a href="#">УСЛУГИ</a></li>
+                <li><a href="#">ПРОИЗВОДСТВО</a></li>
+                <li><a href="#">СОТРУДНИЧЕСТВО</a></li>
+                <li><a href="#">ОБСАДА</a></li>
+            </ul>
+        </nav>
+        <div class="contact">
+            <p>8 (495) 640-24-86</p>
+            <p>mail@evroobsada.ru</p>
+        </div>
+        <div class="social">
+            <a href="#"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMCIgaGVpZ2h0PSIzMCIgdmlld0JveD0iMCAwIDMwIDMwIj4KICA8cmVjdCB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIGZpbGw9IiMwMDAiLz4KICA8dGV4dCB4PSIxMCIgeT0iMTUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiIgZmlsbD0id2hpdGUiPlcgPC90ZXh0Pgo8L3N2Zz4=" alt="WhatsApp"></a>
+            <a href="#"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMCIgaGVpZ2h0PSIzMCIgdmlld0JveD0iMCAwIDMwIDMwIj4KICA8cmVjdCB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIGZpbGw9IiMwMDAiLz4KICA8dGV4dCB4PSIxMCIgeT0iMTUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiIgZmlsbD0id2hpdGUiPlQgPC90ZXh0Pgo8L3N2Zz4=" alt="Telegram"></a>
+            <a href="#"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMCIgaGVpZ2h0PSIzMCIgdmlld0JveD0iMCAwIDMwIDMwIj4KICA8cmVjdCB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIGZpbGw9IiMwMDAiLz4KICA8dGV4dCB4PSIxMCIgeT0iMTUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiIgZmlsbD0id2hpdGUiIFYgPC90ZXh0Pgo8L3N2Zz4=" alt="VK"></a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 ООО «ЕВРООБСАДА». Все права защищены.</p>
+    </div>
+</footer>
+
+<script>
+    // Открытие модального окна
+    document.querySelector('.callback').addEventListener('click', function(e) {
+        e.preventDefault();
+        document.getElementById('feedback-modal').style.display = 'flex';
+    });
+
+    // Закрытие модального окна
+    document.querySelector('.close').addEventListener('click', function() {
+        document.getElementById('feedback-modal').style.display = 'none';
+    });
+
+    document.querySelector('.modal-overlay').addEventListener('click', function(e) {
+        if (e.target === this) {
+            document.getElementById('feedback-modal').style.display = 'none';
+        }
+    });
+
+    // Отправка формы
+    document.querySelector('form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Форма отправлена!');
+        document.getElementById('feedback-modal').style.display = 'none';
+    });
+</script>
+
+</body>
+</html>
